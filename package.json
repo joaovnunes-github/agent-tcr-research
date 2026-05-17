@@ -1,0 +1,8 @@
+{
+  "name": "from-scratch",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  }
+}
