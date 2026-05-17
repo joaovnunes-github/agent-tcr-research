@@ -48,3 +48,21 @@ test("taunt on a stealth card does not block attacks against other cards", () =>
   assert.equal(result.targetBoard.cards.find((card) => card.id === "target").health, 2);
   assert.equal(result.attackerBoard.cards[0].health, 4);
 });
+
+test("visible taunt blocks face attacks", () => {
+  const attackerBoard = {
+    cards: [{ id: "attacker", attack: 2, health: 5 }]
+  };
+  const targetBoard = {
+    cards: [
+      { id: "hidden-guard", attack: 1, health: 3, tags: ["stealth", "taunt"] },
+      { id: "guard", attack: 1, health: 4, tags: ["taunt"] }
+    ],
+    face: { id: "face", health: 10 }
+  };
+
+  assert.throws(
+    () => attack(attackerBoard, "attacker", targetBoard, "face"),
+    /taunt/i
+  );
+});
