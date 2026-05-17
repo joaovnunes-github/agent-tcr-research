@@ -54,3 +54,22 @@ test("removes cards reduced to zero health or lower", () => {
     targetBoard: { cards: [] },
   });
 });
+
+test("damages face without return damage and preserves face fields", () => {
+  const result = attack(
+    { cards: [{ id: "attacker", attack: 3, health: 2 }] },
+    "attacker",
+    { cards: [], face: { id: "face", health: 1, weapon: "ignored" } },
+    "face",
+  );
+
+  assert.deepEqual(result, {
+    attackerBoard: {
+      cards: [{ id: "attacker", attack: 3, health: 2 }],
+    },
+    targetBoard: {
+      cards: [],
+      face: { id: "face", health: -2, weapon: "ignored" },
+    },
+  });
+});

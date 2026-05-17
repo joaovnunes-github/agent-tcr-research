@@ -15,6 +15,23 @@ export function attack(attackerBoard, attackerId, targetBoard, targetId) {
     }
   }
 
+  if (targetId === "face") {
+    return {
+      attackerBoard: {
+        ...attackerBoard,
+        cards: attackerBoard.cards.map((card) => ({ ...card })),
+      },
+      targetBoard: {
+        ...targetBoard,
+        cards: targetBoard.cards.map((card) => ({ ...card })),
+        face: {
+          ...targetBoard.face,
+          health: targetBoard.face.health - attacker.attack,
+        },
+      },
+    };
+  }
+
   return {
     attackerBoard: {
       ...attackerBoard,
