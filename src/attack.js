@@ -20,7 +20,10 @@ function hasVisibleTaunt(board) {
 }
 
 function copyCard(card) {
-  return { ...card };
+  return {
+    ...card,
+    ...(card.tags ? { tags: [...card.tags] } : {}),
+  };
 }
 
 function copyCards(cards) {
