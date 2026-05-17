@@ -72,6 +72,7 @@ export function attack(attackerBoard, attackerId, targetBoard, targetId) {
   }
 
   let attackerDamageTaken = target.attack;
+  let targetDamageTaken = attacker.attack;
 
   if (
     hasTag(attacker, "initiative") &&
@@ -79,6 +80,14 @@ export function attack(attackerBoard, attackerId, targetBoard, targetId) {
     target.health - attacker.attack <= 0
   ) {
     attackerDamageTaken = 0;
+  }
+
+  if (
+    hasTag(target, "initiative") &&
+    !hasTag(attacker, "initiative") &&
+    attacker.health - target.attack <= 0
+  ) {
+    targetDamageTaken = 0;
   }
 
   return {
@@ -97,7 +106,7 @@ export function attack(attackerBoard, attackerId, targetBoard, targetId) {
       ...targetBoard,
       cards: targetBoard.cards.map((card) =>
         card.id === targetId
-          ? { ...card, health: card.health - attacker.attack }
+          ? { ...card, health: card.health - targetDamageTaken }
           : { ...card },
       ).filter((card) => card.health > 0),
     },

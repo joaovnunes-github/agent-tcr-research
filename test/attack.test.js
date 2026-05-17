@@ -175,3 +175,19 @@ test("prevents return damage when attacker initiative kills the target", () => {
     targetBoard: { cards: [] },
   });
 });
+
+test("prevents attacker damage when target initiative kills the attacker", () => {
+  const result = attack(
+    { cards: [{ id: "attacker", attack: 3, health: 2 }] },
+    "attacker",
+    { cards: [{ id: "target", attack: 2, health: 2, tags: ["initiative"] }] },
+    "target",
+  );
+
+  assert.deepEqual(result, {
+    attackerBoard: { cards: [] },
+    targetBoard: {
+      cards: [{ id: "target", attack: 2, health: 2, tags: ["initiative"] }],
+    },
+  });
+});
