@@ -1,0 +1,10 @@
+{
+  "name": "from-scratch",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "src/attack.js",
+  "scripts": {
+    "test": "node --test"
+  }
+}
