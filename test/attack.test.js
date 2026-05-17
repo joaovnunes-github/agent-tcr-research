@@ -16,3 +16,18 @@ test("cannot attack a stealth card", () => {
     /stealth/i
   );
 });
+
+test("stealth attacker loses stealth after attacking face", () => {
+  const attackerBoard = {
+    cards: [{ id: "attacker", attack: 2, health: 3, tags: ["stealth"] }]
+  };
+  const targetBoard = {
+    cards: [],
+    face: { id: "face", health: 10 }
+  };
+
+  const result = attack(attackerBoard, "attacker", targetBoard, "face");
+
+  assert.deepEqual(result.attackerBoard.cards[0].tags, []);
+  assert.equal(result.targetBoard.face.health, 8);
+});

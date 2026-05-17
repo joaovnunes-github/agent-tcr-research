@@ -2,10 +2,40 @@ function hasTag(card, tag) {
   return (card.tags ?? []).includes(tag);
 }
 
+function removeTag(card, tag) {
+  return {
+    ...card,
+    tags: (card.tags ?? []).filter((candidate) => candidate !== tag)
+  };
+}
+
 export function attack(attackerBoard, attackerId, targetBoard, targetId) {
   const attacker = attackerBoard.cards.find((card) => card.id === attackerId);
   if (!attacker) {
     throw new Error(`Attacker '${attackerId}' not found`);
+  }
+
+  if (targetId === "face") {
+    if (!targetBoard.face) {
+      throw new Error("Target face not found");
+    }
+
+    return {
+      attackerBoard: {
+        ...attackerBoard,
+        cards: attackerBoard.cards.map((card) =>
+          card.id === attackerId ? removeTag(card, "stealth") : { ...card }
+        )
+      },
+      targetBoard: {
+        ...targetBoard,
+        cards: targetBoard.cards.map((card) => ({ ...card })),
+        face: {
+          ...targetBoard.face,
+          health: targetBoard.face.health - attacker.attack
+        }
+      }
+    };
   }
 
   const target = targetBoard.cards.find((card) => card.id === targetId);
