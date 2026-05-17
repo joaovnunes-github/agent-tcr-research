@@ -191,3 +191,9 @@ test("prevents attacker damage when target initiative kills the attacker", () =>
     },
   });
 });
+
+test("exports attack from the root attack module", async () => {
+  const api = await import("../attack.js");
+
+  assert.equal(api.attack, attack);
+});
