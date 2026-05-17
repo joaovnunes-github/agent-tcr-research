@@ -40,3 +40,17 @@ test("damages both cards during card combat", () => {
     },
   });
 });
+
+test("removes cards reduced to zero health or lower", () => {
+  const result = attack(
+    { cards: [{ id: "attacker", attack: 3, health: 2 }] },
+    "attacker",
+    { cards: [{ id: "target", attack: 2, health: 3 }] },
+    "target",
+  );
+
+  assert.deepEqual(result, {
+    attackerBoard: { cards: [] },
+    targetBoard: { cards: [] },
+  });
+});

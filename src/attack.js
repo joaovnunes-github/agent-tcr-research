@@ -22,7 +22,7 @@ export function attack(attackerBoard, attackerId, targetBoard, targetId) {
         card.id === attackerId
           ? { ...card, health: card.health - target.attack }
           : { ...card },
-      ),
+      ).filter((card) => card.health > 0),
     },
     targetBoard: {
       ...targetBoard,
@@ -30,7 +30,7 @@ export function attack(attackerBoard, attackerId, targetBoard, targetId) {
         card.id === targetId
           ? { ...card, health: card.health - attacker.attack }
           : { ...card },
-      ),
+      ).filter((card) => card.health > 0),
     },
   };
 }
