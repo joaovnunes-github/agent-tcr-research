@@ -31,3 +31,20 @@ test("stealth attacker loses stealth after attacking face", () => {
   assert.deepEqual(result.attackerBoard.cards[0].tags, []);
   assert.equal(result.targetBoard.face.health, 8);
 });
+
+test("taunt on a stealth card does not block attacks against other cards", () => {
+  const attackerBoard = {
+    cards: [{ id: "attacker", attack: 2, health: 5 }]
+  };
+  const targetBoard = {
+    cards: [
+      { id: "hidden-guard", attack: 1, health: 3, tags: ["stealth", "taunt"] },
+      { id: "target", attack: 1, health: 4 }
+    ]
+  };
+
+  const result = attack(attackerBoard, "attacker", targetBoard, "target");
+
+  assert.equal(result.targetBoard.cards.find((card) => card.id === "target").health, 2);
+  assert.equal(result.attackerBoard.cards[0].health, 4);
+});

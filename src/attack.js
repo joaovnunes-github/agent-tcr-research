@@ -47,8 +47,25 @@ export function attack(attackerBoard, attackerId, targetBoard, targetId) {
     throw new Error("Cannot attack a stealth card");
   }
 
+  const damagedAttacker = removeTag(
+    { ...attacker, health: attacker.health - target.attack },
+    "stealth"
+  );
+  const damagedTarget = { ...target, health: target.health - attacker.attack };
+
   return {
-    attackerBoard,
-    targetBoard
+    attackerBoard: {
+      ...attackerBoard,
+      cards: attackerBoard.cards
+        .map((card) => (card.id === attackerId ? damagedAttacker : { ...card }))
+        .filter((card) => card.health > 0)
+    },
+    targetBoard: {
+      ...targetBoard,
+      cards: targetBoard.cards
+        .map((card) => (card.id === targetId ? damagedTarget : { ...card }))
+        .filter((card) => card.health > 0),
+      ...(targetBoard.face ? { face: { ...targetBoard.face } } : {})
+    }
   };
 }
