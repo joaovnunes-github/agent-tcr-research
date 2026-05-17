@@ -19,6 +19,51 @@ function hasVisibleTaunt(board) {
   );
 }
 
+function copyCard(card) {
+  return { ...card };
+}
+
+function copyCards(cards) {
+  return cards.map(copyCard);
+}
+
+function updateCards(cards, id, updateCard) {
+  return cards.map((card) =>
+    card.id === id ? updateCard(copyCard(card)) : copyCard(card),
+  );
+}
+
+function removeDead(cards) {
+  return cards.filter((card) => card.health > 0);
+}
+
+function revealAttacker(card) {
+  return removeTag(card, "stealth");
+}
+
+function combatDamage(attacker, target) {
+  let attackerDamageTaken = target.attack;
+  let targetDamageTaken = attacker.attack;
+
+  if (
+    hasTag(attacker, "initiative") &&
+    !hasTag(target, "initiative") &&
+    target.health - attacker.attack <= 0
+  ) {
+    attackerDamageTaken = 0;
+  }
+
+  if (
+    hasTag(target, "initiative") &&
+    !hasTag(attacker, "initiative") &&
+    attacker.health - target.attack <= 0
+  ) {
+    targetDamageTaken = 0;
+  }
+
+  return { attackerDamageTaken, targetDamageTaken };
+}
+
 export function attack(attackerBoard, attackerId, targetBoard, targetId) {
   const attacker = attackerBoard.cards.find((card) => card.id === attackerId);
 
@@ -56,13 +101,11 @@ export function attack(attackerBoard, attackerId, targetBoard, targetId) {
     return {
       attackerBoard: {
         ...attackerBoard,
-        cards: attackerBoard.cards.map((card) =>
-          card.id === attackerId ? removeTag({ ...card }, "stealth") : { ...card },
-        ),
+        cards: updateCards(attackerBoard.cards, attackerId, revealAttacker),
       },
       targetBoard: {
         ...targetBoard,
-        cards: targetBoard.cards.map((card) => ({ ...card })),
+        cards: copyCards(targetBoard.cards),
         face: {
           ...targetBoard.face,
           health: targetBoard.face.health - attacker.attack,
@@ -71,44 +114,31 @@ export function attack(attackerBoard, attackerId, targetBoard, targetId) {
     };
   }
 
-  let attackerDamageTaken = target.attack;
-  let targetDamageTaken = attacker.attack;
-
-  if (
-    hasTag(attacker, "initiative") &&
-    !hasTag(target, "initiative") &&
-    target.health - attacker.attack <= 0
-  ) {
-    attackerDamageTaken = 0;
-  }
-
-  if (
-    hasTag(target, "initiative") &&
-    !hasTag(attacker, "initiative") &&
-    attacker.health - target.attack <= 0
-  ) {
-    targetDamageTaken = 0;
-  }
+  const { attackerDamageTaken, targetDamageTaken } = combatDamage(
+    attacker,
+    target,
+  );
 
   return {
     attackerBoard: {
       ...attackerBoard,
-      cards: attackerBoard.cards.map((card) =>
-        card.id === attackerId
-          ? removeTag(
-              { ...card, health: card.health - attackerDamageTaken },
-              "stealth",
-            )
-          : { ...card },
-      ).filter((card) => card.health > 0),
+      cards: removeDead(
+        updateCards(attackerBoard.cards, attackerId, (card) =>
+          revealAttacker({
+            ...card,
+            health: card.health - attackerDamageTaken,
+          }),
+        ),
+      ),
     },
     targetBoard: {
       ...targetBoard,
-      cards: targetBoard.cards.map((card) =>
-        card.id === targetId
-          ? { ...card, health: card.health - targetDamageTaken }
-          : { ...card },
-      ).filter((card) => card.health > 0),
+      cards: removeDead(
+        updateCards(targetBoard.cards, targetId, (card) => ({
+          ...card,
+          health: card.health - targetDamageTaken,
+        })),
+      ),
     },
   };
 }
