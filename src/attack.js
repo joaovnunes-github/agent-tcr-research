@@ -53,6 +53,9 @@ export function attack(attackerBoard, attackerId, targetBoard, targetId) {
   if (hasTag(target, "stealth")) {
     throw new Error("Cannot attack a stealth card");
   }
+  if (hasTag(target, "flight") && !hasTag(attacker, "flight")) {
+    throw new Error("Cannot attack a flight card without flight");
+  }
   if (hasVisibleTaunt(targetBoard) && !hasTag(target, "taunt")) {
     throw new Error("Cannot attack a non-taunt card while taunt is present");
   }

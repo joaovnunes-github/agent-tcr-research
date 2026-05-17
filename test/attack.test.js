@@ -66,3 +66,17 @@ test("visible taunt blocks face attacks", () => {
     /taunt/i
   );
 });
+
+test("non-flight attacker cannot attack a flight card", () => {
+  const attackerBoard = {
+    cards: [{ id: "attacker", attack: 2, health: 5 }]
+  };
+  const targetBoard = {
+    cards: [{ id: "target", attack: 1, health: 4, tags: ["flight"] }]
+  };
+
+  assert.throws(
+    () => attack(attackerBoard, "attacker", targetBoard, "target"),
+    /flight/i
+  );
+});
