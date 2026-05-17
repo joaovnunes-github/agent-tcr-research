@@ -2,6 +2,17 @@ function hasTag(card, tag) {
   return card.tags?.includes(tag) ?? false;
 }
 
+function removeTag(card, tag) {
+  if (!hasTag(card, tag)) {
+    return card;
+  }
+
+  return {
+    ...card,
+    tags: card.tags.filter((cardTag) => cardTag !== tag),
+  };
+}
+
 export function attack(attackerBoard, attackerId, targetBoard, targetId) {
   const attacker = attackerBoard.cards.find((card) => card.id === attackerId);
 
@@ -45,7 +56,10 @@ export function attack(attackerBoard, attackerId, targetBoard, targetId) {
       ...attackerBoard,
       cards: attackerBoard.cards.map((card) =>
         card.id === attackerId
-          ? { ...card, health: card.health - target.attack }
+          ? removeTag(
+              { ...card, health: card.health - target.attack },
+              "stealth",
+            )
           : { ...card },
       ).filter((card) => card.health > 0),
     },

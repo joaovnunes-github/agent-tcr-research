@@ -86,3 +86,18 @@ test("throws when attacking a stealth card", () => {
     /stealth/i,
   );
 });
+
+test("removes stealth from an attacker after it attacks a card", () => {
+  const result = attack(
+    {
+      cards: [
+        { id: "attacker", attack: 2, health: 5, tags: ["stealth", "flight"] },
+      ],
+    },
+    "attacker",
+    { cards: [{ id: "target", attack: 1, health: 4 }] },
+    "target",
+  );
+
+  assert.deepEqual(result.attackerBoard.cards[0].tags, ["flight"]);
+});
