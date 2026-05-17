@@ -1,3 +1,7 @@
+function hasTag(card, tag) {
+  return card.tags?.includes(tag) ?? false;
+}
+
 export function attack(attackerBoard, attackerId, targetBoard, targetId) {
   const attacker = attackerBoard.cards.find((card) => card.id === attackerId);
 
@@ -12,6 +16,10 @@ export function attack(attackerBoard, attackerId, targetBoard, targetId) {
 
     if (!target) {
       throw new Error(`Target not found: ${targetId}`);
+    }
+
+    if (hasTag(target, "stealth")) {
+      throw new Error(`Cannot attack stealth target: ${targetId}`);
     }
   }
 

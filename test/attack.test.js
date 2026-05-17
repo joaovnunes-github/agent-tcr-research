@@ -73,3 +73,16 @@ test("damages face without return damage and preserves face fields", () => {
     },
   });
 });
+
+test("throws when attacking a stealth card", () => {
+  assert.throws(
+    () =>
+      attack(
+        { cards: [{ id: "attacker", attack: 1, health: 1 }] },
+        "attacker",
+        { cards: [{ id: "target", attack: 1, health: 1, tags: ["stealth"] }] },
+        "target",
+      ),
+    /stealth/i,
+  );
+});
