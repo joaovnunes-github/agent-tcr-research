@@ -159,3 +159,19 @@ test("throws when a non-flight attacker attacks a flight card", () => {
     /flight/i,
   );
 });
+
+test("prevents return damage when attacker initiative kills the target", () => {
+  const result = attack(
+    { cards: [{ id: "attacker", attack: 3, health: 2, tags: ["initiative"] }] },
+    "attacker",
+    { cards: [{ id: "target", attack: 2, health: 3 }] },
+    "target",
+  );
+
+  assert.deepEqual(result, {
+    attackerBoard: {
+      cards: [{ id: "attacker", attack: 3, health: 2, tags: ["initiative"] }],
+    },
+    targetBoard: { cards: [] },
+  });
+});

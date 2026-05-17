@@ -71,13 +71,23 @@ export function attack(attackerBoard, attackerId, targetBoard, targetId) {
     };
   }
 
+  let attackerDamageTaken = target.attack;
+
+  if (
+    hasTag(attacker, "initiative") &&
+    !hasTag(target, "initiative") &&
+    target.health - attacker.attack <= 0
+  ) {
+    attackerDamageTaken = 0;
+  }
+
   return {
     attackerBoard: {
       ...attackerBoard,
       cards: attackerBoard.cards.map((card) =>
         card.id === attackerId
           ? removeTag(
-              { ...card, health: card.health - target.attack },
+              { ...card, health: card.health - attackerDamageTaken },
               "stealth",
             )
           : { ...card },
