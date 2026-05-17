@@ -13,6 +13,18 @@ function hasVisibleTaunt(board) {
   return board.cards.some((card) => hasTag(card, "taunt") && !hasTag(card, "stealth"));
 }
 
+function copyCard(card) {
+  return { ...card };
+}
+
+function copyBoard(board, cards = board.cards.map(copyCard)) {
+  return {
+    ...board,
+    cards,
+    ...(board.face ? { face: { ...board.face } } : {})
+  };
+}
+
 export function attack(attackerBoard, attackerId, targetBoard, targetId) {
   const attacker = attackerBoard.cards.find((card) => card.id === attackerId);
   if (!attacker) {
@@ -28,15 +40,14 @@ export function attack(attackerBoard, attackerId, targetBoard, targetId) {
     }
 
     return {
-      attackerBoard: {
-        ...attackerBoard,
-        cards: attackerBoard.cards.map((card) =>
+      attackerBoard: copyBoard(
+        attackerBoard,
+        attackerBoard.cards.map((card) =>
           card.id === attackerId ? removeTag(card, "stealth") : { ...card }
         )
-      },
+      ),
       targetBoard: {
-        ...targetBoard,
-        cards: targetBoard.cards.map((card) => ({ ...card })),
+        ...copyBoard(targetBoard, targetBoard.cards.map(copyCard)),
         face: {
           ...targetBoard.face,
           health: targetBoard.face.health - attacker.attack
@@ -84,18 +95,17 @@ export function attack(attackerBoard, attackerId, targetBoard, targetId) {
   const damagedTarget = { ...target, health: targetHealth };
 
   return {
-    attackerBoard: {
-      ...attackerBoard,
-      cards: attackerBoard.cards
+    attackerBoard: copyBoard(
+      attackerBoard,
+      attackerBoard.cards
         .map((card) => (card.id === attackerId ? damagedAttacker : { ...card }))
         .filter((card) => card.health > 0)
-    },
-    targetBoard: {
-      ...targetBoard,
-      cards: targetBoard.cards
+    ),
+    targetBoard: copyBoard(
+      targetBoard,
+      targetBoard.cards
         .map((card) => (card.id === targetId ? damagedTarget : { ...card }))
-        .filter((card) => card.health > 0),
-      ...(targetBoard.face ? { face: { ...targetBoard.face } } : {})
-    }
+        .filter((card) => card.health > 0)
+    )
   };
 }
