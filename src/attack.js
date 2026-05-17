@@ -38,6 +38,10 @@ export function attack(attackerBoard, attackerId, targetBoard, targetId) {
     if (hasTag(target, "stealth")) {
       throw new Error(`Cannot attack stealth target: ${targetId}`);
     }
+
+    if (hasVisibleTaunt(targetBoard) && !hasTag(target, "taunt")) {
+      throw new Error("Cannot attack a non-taunt card while taunt is present");
+    }
   }
 
   if (targetId === "face" && hasVisibleTaunt(targetBoard)) {

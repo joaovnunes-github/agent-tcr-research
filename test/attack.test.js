@@ -128,3 +128,21 @@ test("throws when attacking face while a visible taunt card exists", () => {
     /taunt/i,
   );
 });
+
+test("throws when attacking a non-taunt card while visible taunt exists", () => {
+  assert.throws(
+    () =>
+      attack(
+        { cards: [{ id: "attacker", attack: 1, health: 1 }] },
+        "attacker",
+        {
+          cards: [
+            { id: "taunt", attack: 1, health: 1, tags: ["taunt"] },
+            { id: "target", attack: 1, health: 1 },
+          ],
+        },
+        "target",
+      ),
+    /taunt/i,
+  );
+});
