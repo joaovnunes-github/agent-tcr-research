@@ -5,11 +5,32 @@ export function attack(attackerBoard, attackerId, targetBoard, targetId) {
     throw new Error(`Attacker not found: ${attackerId}`);
   }
 
+  let target;
+
   if (targetId !== "face") {
-    const target = targetBoard.cards.find((card) => card.id === targetId);
+    target = targetBoard.cards.find((card) => card.id === targetId);
 
     if (!target) {
       throw new Error(`Target not found: ${targetId}`);
     }
   }
+
+  return {
+    attackerBoard: {
+      ...attackerBoard,
+      cards: attackerBoard.cards.map((card) =>
+        card.id === attackerId
+          ? { ...card, health: card.health - target.attack }
+          : { ...card },
+      ),
+    },
+    targetBoard: {
+      ...targetBoard,
+      cards: targetBoard.cards.map((card) =>
+        card.id === targetId
+          ? { ...card, health: card.health - attacker.attack }
+          : { ...card },
+      ),
+    },
+  };
 }

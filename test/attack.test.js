@@ -22,3 +22,21 @@ test("throws when the target card is not on the target board", () => {
     /target/i,
   );
 });
+
+test("damages both cards during card combat", () => {
+  const result = attack(
+    { cards: [{ id: "attacker", attack: 2, health: 5 }] },
+    "attacker",
+    { cards: [{ id: "target", attack: 1, health: 4 }] },
+    "target",
+  );
+
+  assert.deepEqual(result, {
+    attackerBoard: {
+      cards: [{ id: "attacker", attack: 2, health: 4 }],
+    },
+    targetBoard: {
+      cards: [{ id: "target", attack: 1, health: 2 }],
+    },
+  });
+});
