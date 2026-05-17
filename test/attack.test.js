@@ -101,3 +101,14 @@ test("removes stealth from an attacker after it attacks a card", () => {
 
   assert.deepEqual(result.attackerBoard.cards[0].tags, ["flight"]);
 });
+
+test("removes stealth from an attacker after it attacks face", () => {
+  const result = attack(
+    { cards: [{ id: "attacker", attack: 2, health: 5, tags: ["stealth"] }] },
+    "attacker",
+    { cards: [], face: { id: "face", health: 10 } },
+    "face",
+  );
+
+  assert.deepEqual(result.attackerBoard.cards[0].tags, []);
+});

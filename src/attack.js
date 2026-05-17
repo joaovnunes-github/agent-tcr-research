@@ -38,7 +38,9 @@ export function attack(attackerBoard, attackerId, targetBoard, targetId) {
     return {
       attackerBoard: {
         ...attackerBoard,
-        cards: attackerBoard.cards.map((card) => ({ ...card })),
+        cards: attackerBoard.cards.map((card) =>
+          card.id === attackerId ? removeTag({ ...card }, "stealth") : { ...card },
+        ),
       },
       targetBoard: {
         ...targetBoard,
