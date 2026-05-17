@@ -1,0 +1,21 @@
+This project implements a subset of a card game. 
+
+The attack method represents a player taking an attack turn and using a card on it's board to attack a card on the target's board.
+
+You must add a new tag called "Stealth".
+
+- Cards tagged with Stealth may not be attacked.
+- If a card is tagged with both Stealth and Taunt then Taunt will not apply.
+- If a card with Stealth attacks, it loses Stealth.
+
+It is required that you utilize a variation of Red/Green/Refactor TDD called 'Test Commit or Revert' in this implementation.
+
+Test Commit or Revert:
+
+1. Quickly add a test.
+2. Run all tests and see the new one fail.
+2.1 If the new test does not fail, revert the changes back to the last git commit.
+3. Make a little change.
+4. Run all tests and see them all succeed.
+4.1 If any test fails, revert the changes back to the last git commit.
+5. Refactor to remove duplication. 

@@ -1,0 +1,9 @@
+This project implements a subset of a card game. 
+
+The attack method represents a player taking an attack turn and using a card on it's board to attack a card on the target's board.
+
+You must add a new tag called "Stealth".
+
+- Cards tagged with Stealth may not be attacked.
+- If a card is tagged with both Stealth and Taunt then Taunt will not apply.
+- If a card with Stealth attacks, it loses Stealth.
