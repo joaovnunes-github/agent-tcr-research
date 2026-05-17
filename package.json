@@ -1,0 +1,9 @@
+{
+  "name": "from-scratch",
+  "version": "1.0.0",
+  "description": "Combat resolver for card attacks",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test"
+  }
+}
