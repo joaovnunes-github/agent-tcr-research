@@ -112,3 +112,19 @@ test("removes stealth from an attacker after it attacks face", () => {
 
   assert.deepEqual(result.attackerBoard.cards[0].tags, []);
 });
+
+test("throws when attacking face while a visible taunt card exists", () => {
+  assert.throws(
+    () =>
+      attack(
+        { cards: [{ id: "attacker", attack: 1, health: 1 }] },
+        "attacker",
+        {
+          cards: [{ id: "taunt", attack: 1, health: 1, tags: ["taunt"] }],
+          face: { id: "face", health: 10 },
+        },
+        "face",
+      ),
+    /taunt/i,
+  );
+});

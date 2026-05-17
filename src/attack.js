@@ -13,6 +13,12 @@ function removeTag(card, tag) {
   };
 }
 
+function hasVisibleTaunt(board) {
+  return board.cards.some(
+    (card) => hasTag(card, "taunt") && !hasTag(card, "stealth"),
+  );
+}
+
 export function attack(attackerBoard, attackerId, targetBoard, targetId) {
   const attacker = attackerBoard.cards.find((card) => card.id === attackerId);
 
@@ -32,6 +38,10 @@ export function attack(attackerBoard, attackerId, targetBoard, targetId) {
     if (hasTag(target, "stealth")) {
       throw new Error(`Cannot attack stealth target: ${targetId}`);
     }
+  }
+
+  if (targetId === "face" && hasVisibleTaunt(targetBoard)) {
+    throw new Error("Cannot attack face while taunt is present");
   }
 
   if (targetId === "face") {
