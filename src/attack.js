@@ -1,11 +1,11 @@
 function hasTag(card, tag) {
-  return (card.tags ?? []).includes(tag);
+  return (card.tags ?? []).some((candidate) => candidate.toLowerCase() === tag);
 }
 
 function removeTag(card, tag) {
   return {
     ...card,
-    tags: (card.tags ?? []).filter((candidate) => candidate !== tag)
+    tags: (card.tags ?? []).filter((candidate) => candidate.toLowerCase() !== tag)
   };
 }
 

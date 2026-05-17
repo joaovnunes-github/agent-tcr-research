@@ -17,6 +17,20 @@ test("cannot attack a stealth card", () => {
   );
 });
 
+test("cannot attack a card tagged with capitalized Stealth", () => {
+  const attackerBoard = {
+    cards: [{ id: "attacker", attack: 2, health: 3 }]
+  };
+  const targetBoard = {
+    cards: [{ id: "target", attack: 1, health: 2, tags: ["Stealth"] }]
+  };
+
+  assert.throws(
+    () => attack(attackerBoard, "attacker", targetBoard, "target"),
+    /stealth/i
+  );
+});
+
 test("stealth attacker loses stealth after attacking face", () => {
   const attackerBoard = {
     cards: [{ id: "attacker", attack: 2, health: 3, tags: ["stealth"] }]
