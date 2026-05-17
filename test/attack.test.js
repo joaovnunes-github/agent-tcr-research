@@ -80,3 +80,17 @@ test("non-flight attacker cannot attack a flight card", () => {
     /flight/i
   );
 });
+
+test("attacker initiative prevents return damage when target dies first", () => {
+  const attackerBoard = {
+    cards: [{ id: "attacker", attack: 3, health: 2, tags: ["initiative"] }]
+  };
+  const targetBoard = {
+    cards: [{ id: "target", attack: 5, health: 3 }]
+  };
+
+  const result = attack(attackerBoard, "attacker", targetBoard, "target");
+
+  assert.equal(result.attackerBoard.cards[0].health, 2);
+  assert.equal(result.targetBoard.cards.length, 0);
+});

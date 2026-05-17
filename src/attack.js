@@ -60,11 +60,28 @@ export function attack(attackerBoard, attackerId, targetBoard, targetId) {
     throw new Error("Cannot attack a non-taunt card while taunt is present");
   }
 
-  const damagedAttacker = removeTag(
-    { ...attacker, health: attacker.health - target.attack },
-    "stealth"
-  );
-  const damagedTarget = { ...target, health: target.health - attacker.attack };
+  const attackerHasInitiative = hasTag(attacker, "initiative");
+  const targetHasInitiative = hasTag(target, "initiative");
+  let attackerHealth = attacker.health;
+  let targetHealth = target.health;
+
+  if (attackerHasInitiative && !targetHasInitiative) {
+    targetHealth -= attacker.attack;
+    if (targetHealth > 0) {
+      attackerHealth -= target.attack;
+    }
+  } else if (targetHasInitiative && !attackerHasInitiative) {
+    attackerHealth -= target.attack;
+    if (attackerHealth > 0) {
+      targetHealth -= attacker.attack;
+    }
+  } else {
+    attackerHealth -= target.attack;
+    targetHealth -= attacker.attack;
+  }
+
+  const damagedAttacker = removeTag({ ...attacker, health: attackerHealth }, "stealth");
+  const damagedTarget = { ...target, health: targetHealth };
 
   return {
     attackerBoard: {
