@@ -1,0 +1,10 @@
+{
+  "name": "card-attack",
+  "version": "1.0.0",
+  "description": "Resolve card attacks against cards or face.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "UNLICENSED"
+}
