@@ -146,3 +146,16 @@ test("throws when attacking a non-taunt card while visible taunt exists", () => 
     /taunt/i,
   );
 });
+
+test("throws when a non-flight attacker attacks a flight card", () => {
+  assert.throws(
+    () =>
+      attack(
+        { cards: [{ id: "attacker", attack: 1, health: 1 }] },
+        "attacker",
+        { cards: [{ id: "target", attack: 1, health: 1, tags: ["flight"] }] },
+        "target",
+      ),
+    /flight/i,
+  );
+});
